@@ -245,7 +245,7 @@ User:
 """
 
                         response = client.models.generate_content(
-                            model="gemini-2.5-flash",
+                            model="gemini-2.5-flash-lite",
                             contents=prompt
                         )
                         break
@@ -259,7 +259,10 @@ User:
                 bot_reply = response.text if response else "No response."
 
             except Exception as e:
-                bot_reply = f"Error: {str(e)}"
+                if "RESOURCE_EXHAUSTED" in str(e) or "429" in str(e):
+                    bot_reply = "Daily limit reached, please try again later"
+                else:
+                    bot_reply = f"Error: {str(e)}"
 
         st.markdown(bot_reply)
 

@@ -1,0 +1,7 @@
+streamlit
+pillow
+google-genai
+gtts
+audio-recorder-streamlit
+pypdf
+speechrecognition
